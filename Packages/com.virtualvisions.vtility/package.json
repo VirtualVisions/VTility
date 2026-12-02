@@ -1,0 +1,13 @@
+{
+  "name": "com.virtualvisions.vtility",
+  "displayName": "VTility",
+  "version": "0.4.0",
+  "unity": "2022.3",
+  "description": "Utility packages for VRChat.",
+  "vrchatVersion": "2022.1.1",
+  "author": {
+    "name": "Vaughan Schmidt",
+    "email": "vowganvr@gmail.com",
+    "url": "https://www.vowgan.dev"
+  }
+}
