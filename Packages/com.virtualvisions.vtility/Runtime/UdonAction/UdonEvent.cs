@@ -108,6 +108,9 @@ namespace VirtualVisions.VTility
 
         public static void _Invoke(this UdonEvent udonEvent, Enum value) => udonEvent._Invoke(Convert.ToInt32(value));
 
+        // This is flagged as recursive due to how static classes are copied into the user script.
+        // If a script runs one while another is still running, it breaks without this.
+        [RecursiveMethod]
         public static void _Invoke(this UdonEvent udonEvent)
         {
             UdonBehaviour target = udonEvent.Target();
@@ -119,6 +122,9 @@ namespace VirtualVisions.VTility
             target.SendCustomEvent(udonEvent.EventName());
         }
 
+        // This is flagged as recursive due to how static classes are copied into the user script.
+        // If a script runs one while another is still running, it breaks without this.
+        [RecursiveMethod]
         public static void _Invoke(this UdonEvent udonEvent, DataToken value)
         {
             UdonBehaviour target = udonEvent.Target();

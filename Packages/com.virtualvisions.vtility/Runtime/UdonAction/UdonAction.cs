@@ -157,6 +157,9 @@ namespace VirtualVisions.VTility
         
         public static void _Invoke(this UdonAction action, Enum value) => action._Invoke(Convert.ToInt32(value));
         
+        // This is flagged as recursive due to how static classes are copied into the user script.
+        // If a script runs one while another is still running, it breaks without this.
+        [RecursiveMethod]
         public static void _Invoke(this UdonAction action)
         {
             DataList events = action.Events().GetValues();
@@ -167,6 +170,9 @@ namespace VirtualVisions.VTility
             }
         }
         
+        // This is flagged as recursive due to how static classes are copied into the user script.
+        // If a script runs one while another is still running, it breaks without this.
+        [RecursiveMethod]
         public static void _Invoke(this UdonAction action, DataToken value)
         {
             DataList events = action.Events().GetValues();

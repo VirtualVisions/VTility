@@ -1,7 +1,7 @@
 {
   "name": "com.virtualvisions.vtility",
   "displayName": "VTility",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "unity": "2022.3",
   "description": "Utility packages for VRChat.",
   "vrchatVersion": "2022.1.1",
