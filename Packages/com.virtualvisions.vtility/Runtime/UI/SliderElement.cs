@@ -8,32 +8,41 @@ namespace VirtualVisions.VTility
     public class SliderElement : UsableElement
     {
 
-        public CallbackValue value => CallbackValueExtensions.BackingValueChangeCallback(ref _value, _slider.value);
-        private DataList _value;
+        public Slider slider { get; private set; }
 
-        protected Slider _slider;
+
+        public float value => m_callbackValue.Value().Float;
+        public UdonAction onValueChanged => m_callbackValue.OnChanged();
+        public void SetValue(float newValue) => slider.value = newValue;
+        public void SetValueWithoutNotify(float newValue)
+        {
+            m_callbackValue.SetValue(newValue, true);
+            slider.SetValueWithoutNotify(value);
+        }
+
+        private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, slider.value);
+        private DataList m_callbackValueList;
+        
+
 
         protected override void Init()
         {
             base.Init();
-            _slider = GetComponent<Slider>();
+            slider = GetComponent<Slider>();
         }
 
         public override void _OnComponentUsed()
         {
-            value.SetValue(_slider.value);
+            SetValue(slider.value);
             base._OnComponentUsed();
         }
-        
+
 
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            _slider = GetComponent<Slider>();
-            EditorEventQueue.QueueEvent(() =>
-            {
-                _slider.AddUdonListener(this, nameof(_OnComponentUsed));
-            });
+            slider = GetComponent<Slider>();
+            EditorEventQueue.QueueEvent(() => { slider.AddUdonListener(this, nameof(_OnComponentUsed)); });
         }
 #endif
     }

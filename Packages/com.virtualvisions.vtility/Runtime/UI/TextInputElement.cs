@@ -7,31 +7,42 @@ namespace VirtualVisions.VTility
     [RequireComponent(typeof(TMP_InputField))]
     public class TextInputElement : UsableElement
     {
+        
+        public TMP_InputField inputField { get; private set; }
 
-        public CallbackValue value => CallbackValueExtensions.BackingValueChangeCallback(ref _value, _inputField.text);
-        private DataList _value;
+        
+        public string value => m_callbackValue.Value().String;
+        public UdonAction onValueChanged => m_callbackValue.OnChanged();
+        public void SetValue(string newValue) => inputField.text = newValue;
+        public void SetValueWithoutNotify(string newValue)
+        {
+            m_callbackValue.SetValue(newValue, true);
+            inputField.SetTextWithoutNotify(value);
+        }
 
-        protected TMP_InputField _inputField;
+        private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, inputField.text);
+        private DataList m_callbackValueList;
+
 
         protected override void Init()
         {
             base.Init();
-            _inputField = GetComponent<TMP_InputField>();
+            inputField = GetComponent<TMP_InputField>();
         }
 
         public override void _OnComponentUsed()
         {
-            value.SetValue(_inputField.text);
+            SetValue(inputField.text);
             base._OnComponentUsed();
         }
         
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            _inputField = GetComponent<TMP_InputField>();
+            inputField = GetComponent<TMP_InputField>();
             EditorEventQueue.QueueEvent(() =>
             {
-                _inputField.AddUdonListener(this, nameof(_OnComponentUsed));
+                inputField.AddUdonListener(this, nameof(_OnComponentUsed));
             });
         }
 #endif

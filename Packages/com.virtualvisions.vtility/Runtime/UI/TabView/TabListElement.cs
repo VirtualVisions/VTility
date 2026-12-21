@@ -1,30 +1,38 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.UI;
 using VRC.SDK3.Data;
 
 namespace VirtualVisions.VTility
 {
+    [RequireComponent(typeof(ToggleGroup))]
     public class TabListElement : CanvasElement
     {
 
         [SerializeField] private int _defaultIndex;
-        [SerializeField] protected TabButtonElement[] _tabButtons;
-        
-        public CallbackValue tabIndex => CallbackValueExtensions.BackingValueChangeCallback(ref _tabIndex, _defaultIndex);
-        private DataList _tabIndex;
+        [SerializeField] protected ToggleElement[] _tabEntries;
+
+        public CallbackValue tabIndex => CallbackValueExtensions.BackingValueChangeCallback(ref m_tabIndex, _defaultIndex);
+        private DataList m_tabIndex;
+
+        private ToggleGroup m_group;
 
         protected override void Init()
         {
             base.Init();
 
-            UdonEvent callback = UdonEvent.Create(this, nameof(_OnButtonPressed), nameof(_OnButtonPressed_Value));
-            foreach (TabButtonElement button in _tabButtons)
+            m_group = GetComponent<ToggleGroup>();
+
+            UdonEvent callback = UdonEvent.Create(this, nameof(_OnTabPressed), nameof(_OnTabPressed_Value));
+            foreach (ToggleElement element in _tabEntries)
             {
-                if (!button) continue;
-                button.onUsed.AddListener(callback);
+                if (!element) continue;
+                element.onUsed.AddListener(callback);
+                element.toggle.group = m_group;
             }
 
-            tabIndex.OnChanged().AddListener(this, nameof(_OnTabChanged), true);
+            if (_tabEntries.TryIndex(_defaultIndex, out ToggleElement defaultElement))
+                defaultElement.SetValue(true);
         }
 
         /// <summary>
@@ -35,24 +43,12 @@ namespace VirtualVisions.VTility
             if (!_initialized) Init();
             tabIndex.OnChanged().AddListener(callback, invokeImmediate);
         }
-        
-        [NonSerialized] public DataToken _OnButtonPressed_Value;
-        public void _OnButtonPressed()
-        {
-            TabButtonElement button = _OnButtonPressed_Value.CastReference<TabButtonElement>();
-            tabIndex.SetValue(Array.IndexOf(_tabButtons, button));
-        }
 
-        public void _OnTabChanged()
+        [NonSerialized] public DataToken _OnTabPressed_Value;
+        public void _OnTabPressed()
         {
-            int index = tabIndex.Value().Int;
-            for (int i = 0; i < _tabButtons.Length; i++)
-            {
-                TabButtonElement button = _tabButtons[i];
-                if (!button) continue;
-                button.Focus(i == index);
-            }
+            ToggleElement button = _OnTabPressed_Value.CastReference<ToggleElement>();
+            tabIndex.SetValue(Array.IndexOf(_tabEntries, button));
         }
-        
     }
 }

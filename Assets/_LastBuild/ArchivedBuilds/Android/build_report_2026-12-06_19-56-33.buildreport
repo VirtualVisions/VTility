@@ -1,0 +1,986 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!382020655 &-8129018185582990579
+PluginBuildInfo:
+  m_RuntimePlugins:
+  - VRC.Udon.VM
+  - VRC.SDK3.Dynamics.PhysBone
+  - VRC.Udon.Security
+  - VRCEconomy
+  - xrmanifest
+  - libvrc_fast_crypto
+  - DOTween
+  - YamlDotNet
+  - VRCSDK3
+  - nunit.framework
+  - VRC.Primitives
+  - VRCCore-Editor
+  - Serilog.Sinks.File
+  - VRC.SDK3.Dynamics.Contact
+  - System.Collections.Immutable
+  - VRC.Udon.Wrapper
+  - VRC.ImageProcessing
+  - Unity.Burst.Unsafe
+  - SemanticVersioning
+  - librsync.net
+  - VRC.Core.Isolated
+  - System.Runtime.CompilerServices.Unsafe
+  - Newtonsoft.Json
+  - Unity.Collections.LowLevel.ILSupport
+  - VRC.Udon.Common
+  - VRC.Udon.VRCWrapperModules
+  - VRC.Dynamics
+  - OculusUnity
+  - VRCSDKBase
+  - VRC.Utility
+  - VRC.Udon.ClientBindings
+  - libOculusXRPlugin
+  - SDKBase-Legacy
+  - Blake2Sharp
+  - VRC.SDK3.Dynamics.Constraint
+  - System.Text.Encoding.CodePages
+  - OVRPlugin
+  - VRC.Billboard
+  - Serilog
+  - Collections.Pooled
+  - VRC.Primitives.UniTask
+  - libAudioPluginOculusSpatializer
+  - AudioPluginOculusSpatializer
+  m_EditorPlugins:
+  - libvrc_image_loader
+  - VRC.Udon.VRCGraphModules
+  - VRC.Udon.EditorBindings
+  - 0Harmony
+  - VRC.SDK3.Dynamics.Contact.Editor
+  - libvrc_shader_compiler_plugin
+  - Mono.Cecil.Pdb
+  - JetBrains.Rider.PathLocator
+  - vrc_shader_compiler_plugin
+  - VRCSDKBase-Editor
+  - vrc_fast_crypto
+  - OculusXRPlugin
+  - Microsoft.CodeAnalysis.CSharp
+  - VRC.Udon.VRCTypeResolverModules
+  - VRCEconomy-Editor
+  - vrc_image_loader
+  - ICSharpCode.SharpZipLib
+  - VRC.SDK3.Dynamics.Constraint.Editor
+  - AppleEventIntegration
+  - Mono.Cecil
+  - VRC.Udon.Graph
+  - Unity.Burst.Cecil.Pdb
+  - Mono.Cecil.Rocks
+  - Microsoft.CodeAnalysis
+  - portmidi
+  - VRC.Udon.Compiler
+  - System.Reflection.Metadata
+  - VRCSDK3-Editor
+  - Mono.Cecil.Mdb
+  - Serilog.Sinks.Unity3D
+  - Algolia.Search
+  - DOTweenEditor
+  - Unity.Burst.Cecil.Mdb
+  - VRC.SDK3.Dynamics.PhysBone.Editor
+  - Unity.Burst.Cecil
+  - Unity.Burst.Cecil.Rocks
+  - vpm-core-lib
+  - VRC.Udon.UAssembly
+--- !u!1126 &-2700252558862759098
+PackedAssets:
+  m_ShortPath: CAB-31cec9014c684ce2ebb827e67b687e6f
+  m_Overhead: 4032
+  m_Contents:
+  - fileID: 1
+    classID: 142
+    packedSize: 104
+    offset: 4032
+    sourceAssetGUID: 00000000000000000000000000000000
+    buildTimeAssetPath: AssetBundle Object
+  - fileID: 2
+    classID: 290
+    packedSize: 136
+    offset: 4136
+    sourceAssetGUID: 00000000000000000000000000000000
+    buildTimeAssetPath: 'Built-in AssetBundleManifest: AssetBundleManifest'
+--- !u!1126 &-2216960395642326093
+PackedAssets:
+  m_ShortPath: BuildPlayer-_Demo Scene.sharedAssets
+  m_Overhead: 113087
+  m_Contents:
+  - fileID: 1
+    classID: 150
+    packedSize: 73
+    offset: 115000
+    sourceAssetGUID: 00000000000000000000000000000000
+    buildTimeAssetPath: 
+  - fileID: 2
+    classID: 142
+    packedSize: 184
+    offset: 115080
+    sourceAssetGUID: 00000000000000000000000000000000
+    buildTimeAssetPath: 
+  - fileID: 3
+    classID: 21
+    packedSize: 1764
+    offset: 115264
+    sourceAssetGUID: 99f778a7fa90c084896f90978a315074
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light
+      SDF.asset
+  - fileID: 4
+    classID: 21
+    packedSize: 1764
+    offset: 117032
+    sourceAssetGUID: db2eae66ac6c37c4584100c0f5ecb67a
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold
+      SDF.asset
+  - fileID: 5
+    classID: 21
+    packedSize: 1764
+    offset: 118800
+    sourceAssetGUID: fe846c1a2f5f07d4d9f2ac31c70aa32b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium
+      SDF.asset
+  - fileID: 6
+    classID: 21
+    packedSize: 1764
+    offset: 120568
+    sourceAssetGUID: 0f8cc5ba329476441b78c527b4875595
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans.asset
+  - fileID: 7
+    classID: 21
+    packedSize: 1080
+    offset: 122336
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 8
+    classID: 21
+    packedSize: 268
+    offset: 123416
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 9
+    classID: 21
+    packedSize: 948
+    offset: 123688
+    sourceAssetGUID: 4876fc9dc009bbe4493553020a561611
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Prototyping/Materials/prototype_black_grid.mat
+  - fileID: 10
+    classID: 21
+    packedSize: 708
+    offset: 124640
+    sourceAssetGUID: 35630e38b4e5ffb40b44ec5348b4333f
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Editor/VRCSDK/SDK3/VRCSuperSampledUIMaterial.mat
+  - fileID: 11
+    classID: 21
+    packedSize: 1156
+    offset: 125352
+    sourceAssetGUID: e9a2e259e6f5a5743816abf66a7d5ef9
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Materials/Avatar_Utility_Base_MAT.mat
+  - fileID: 12
+    classID: 21
+    packedSize: 1156
+    offset: 126512
+    sourceAssetGUID: 98b4c9a9be35dca4d8c5e65a03ab2706
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Materials/Avatar_Utility_Body_MAT.mat
+  - fileID: 13
+    classID: 21
+    packedSize: 148
+    offset: 127672
+    sourceAssetGUID: 0a4e0b9b495a0bb4aa983545745db210
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold.ttf
+  - fileID: 14
+    classID: 21
+    packedSize: 148
+    offset: 127824
+    sourceAssetGUID: 2010c986986cfac4eb8ac1cc64a1e47b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Regular.ttf
+  - fileID: 15
+    classID: 21
+    packedSize: 148
+    offset: 127976
+    sourceAssetGUID: 2b7092c17713339499a02bbc1f5b12df
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light.ttf
+  - fileID: 16
+    classID: 21
+    packedSize: 148
+    offset: 128128
+    sourceAssetGUID: 6d8ba0832e253b542a6dcbf76a130284
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold.ttf
+  - fileID: 17
+    classID: 21
+    packedSize: 148
+    offset: 128280
+    sourceAssetGUID: d811c00f497ea1941a1ffbd96b9f794d
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium.ttf
+  - fileID: 18
+    classID: 21
+    packedSize: 148
+    offset: 128432
+    sourceAssetGUID: df528f45541064948affaddf30794d80
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight.ttf
+  - fileID: 19
+    classID: 21
+    packedSize: 148
+    offset: 128584
+    sourceAssetGUID: e3265ab4bf004d28a9537516768c1c75
+    buildTimeAssetPath: Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+  - fileID: 20
+    classID: 21
+    packedSize: 148
+    offset: 128736
+    sourceAssetGUID: fd9c27a7e806ea4418cc36687bd0a7be
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold.ttf
+  - fileID: 21
+    classID: 21
+    packedSize: 2016
+    offset: 128888
+    sourceAssetGUID: 2e498d1c8094910479dc3e1b768306a4
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF - Fallback.asset
+  - fileID: 22
+    classID: 21
+    packedSize: 956
+    offset: 130904
+    sourceAssetGUID: 8f586378b4e144a9851e7b34d9b748ee
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF.asset
+  - fileID: 23
+    classID: 21
+    packedSize: 1768
+    offset: 131864
+    sourceAssetGUID: b1c0ed77226a328469ad896afbb2a764
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight
+      SDF.asset
+  - fileID: 24
+    classID: 21
+    packedSize: 1768
+    offset: 133632
+    sourceAssetGUID: daee3cff68ab4754d96a791c2c807c21
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold
+      SDF.asset
+  - fileID: 25
+    classID: 21
+    packedSize: 1768
+    offset: 135400
+    sourceAssetGUID: e917d8e3aeac8bb4fba2415110072c93
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold
+      SDF.asset
+  - fileID: 26
+    classID: 28
+    packedSize: 148
+    offset: 137168
+    sourceAssetGUID: e917d8e3aeac8bb4fba2415110072c93
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold
+      SDF.asset
+  - fileID: 27
+    classID: 28
+    packedSize: 144
+    offset: 137320
+    sourceAssetGUID: fe846c1a2f5f07d4d9f2ac31c70aa32b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium
+      SDF.asset
+  - fileID: 28
+    classID: 28
+    packedSize: 148
+    offset: 137464
+    sourceAssetGUID: b1c0ed77226a328469ad896afbb2a764
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight
+      SDF.asset
+  - fileID: 29
+    classID: 28
+    packedSize: 5584
+    offset: 137616
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 30
+    classID: 28
+    packedSize: 128
+    offset: 143200
+    sourceAssetGUID: 0a4e0b9b495a0bb4aa983545745db210
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold.ttf
+  - fileID: 31
+    classID: 28
+    packedSize: 158592
+    offset: 143328
+    sourceAssetGUID: 0ec90c6e3b7802f4793df205483e45ef
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Body_MAT_MetallicSmoothness.png
+  - fileID: 32
+    classID: 28
+    packedSize: 158592
+    offset: 301920
+    sourceAssetGUID: 1994f4fc451e42149869677281421a08
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Base_MAT_AlbedoTransparency.png
+  - fileID: 33
+    classID: 28
+    packedSize: 128
+    offset: 460512
+    sourceAssetGUID: 2010c986986cfac4eb8ac1cc64a1e47b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Regular.ttf
+  - fileID: 34
+    classID: 28
+    packedSize: 128
+    offset: 460640
+    sourceAssetGUID: 2b7092c17713339499a02bbc1f5b12df
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light.ttf
+  - fileID: 35
+    classID: 28
+    packedSize: 128
+    offset: 460768
+    sourceAssetGUID: 6d8ba0832e253b542a6dcbf76a130284
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold.ttf
+  - fileID: 36
+    classID: 28
+    packedSize: 40228
+    offset: 460896
+    sourceAssetGUID: 7f268ac58929e8a4ba0ff272251a3c29
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Textures/UI/Rounded Panel.png
+  - fileID: 37
+    classID: 28
+    packedSize: 158580
+    offset: 501128
+    sourceAssetGUID: 80ffcbd97b3b102428eaa5283713fea7
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Body_MAT_Normal.png
+  - fileID: 38
+    classID: 28
+    packedSize: 158580
+    offset: 659712
+    sourceAssetGUID: 92ce7c78a3437064d9b781dd692a70e5
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Base_MAT_Normal.png
+  - fileID: 39
+    classID: 28
+    packedSize: 158592
+    offset: 818296
+    sourceAssetGUID: afdf886ec0372bf43835e45764514cee
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Base_MAT_MetallicSmoothness.png
+  - fileID: 40
+    classID: 28
+    packedSize: 158592
+    offset: 976888
+    sourceAssetGUID: d0741124752ca474e89ba2d586484bf2
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Integrations/ClientSim/Runtime/Resources/ClientSim/Avatars/VRC_Utility_FullBody/Textures/Avatar_Utility_Body_MAT_AlbedoTransparency.png
+  - fileID: 41
+    classID: 28
+    packedSize: 128
+    offset: 1135480
+    sourceAssetGUID: d811c00f497ea1941a1ffbd96b9f794d
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium.ttf
+  - fileID: 42
+    classID: 28
+    packedSize: 128
+    offset: 1135608
+    sourceAssetGUID: df528f45541064948affaddf30794d80
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight.ttf
+  - fileID: 43
+    classID: 28
+    packedSize: 128
+    offset: 1135736
+    sourceAssetGUID: e3265ab4bf004d28a9537516768c1c75
+    buildTimeAssetPath: Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+  - fileID: 44
+    classID: 28
+    packedSize: 158568
+    offset: 1135864
+    sourceAssetGUID: efaaea7f6a25a4d4fafa9fce85bf947f
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Prototyping/Textures/prototype_black_dff.png
+  - fileID: 45
+    classID: 28
+    packedSize: 29716
+    offset: 1294432
+    sourceAssetGUID: f310c3dbad3125d4e8fc2e00bdc2acb4
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Dependencies/VRChat/Resources/CL_Icons/CL_Lab_Icon_256.png
+  - fileID: 46
+    classID: 28
+    packedSize: 128
+    offset: 1324152
+    sourceAssetGUID: fd9c27a7e806ea4418cc36687bd0a7be
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold.ttf
+  - fileID: 47
+    classID: 28
+    packedSize: 140
+    offset: 1324280
+    sourceAssetGUID: 2e498d1c8094910479dc3e1b768306a4
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF - Fallback.asset
+  - fileID: 48
+    classID: 28
+    packedSize: 1048716
+    offset: 1324424
+    sourceAssetGUID: 8f586378b4e144a9851e7b34d9b748ee
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF.asset
+  - fileID: 49
+    classID: 28
+    packedSize: 1048716
+    offset: 2373144
+    sourceAssetGUID: db2eae66ac6c37c4584100c0f5ecb67a
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold
+      SDF.asset
+  - fileID: 50
+    classID: 28
+    packedSize: 144
+    offset: 3421864
+    sourceAssetGUID: 99f778a7fa90c084896f90978a315074
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light
+      SDF.asset
+  - fileID: 51
+    classID: 28
+    packedSize: 144
+    offset: 3422008
+    sourceAssetGUID: daee3cff68ab4754d96a791c2c807c21
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold
+      SDF.asset
+  - fileID: 52
+    classID: 28
+    packedSize: 1048720
+    offset: 3422152
+    sourceAssetGUID: 0f8cc5ba329476441b78c527b4875595
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans.asset
+  - fileID: 53
+    classID: 48
+    packedSize: 22300
+    offset: 4470872
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 54
+    classID: 48
+    packedSize: 19328
+    offset: 4493176
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 55
+    classID: 48
+    packedSize: 83172
+    offset: 4512504
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 56
+    classID: 48
+    packedSize: 10148
+    offset: 4595680
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 57
+    classID: 48
+    packedSize: 19836
+    offset: 4605832
+    sourceAssetGUID: 0b7113dea2069fc4e8943843eff19f70
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-StandardLite.shader
+  - fileID: 58
+    classID: 48
+    packedSize: 7784
+    offset: 4625672
+    sourceAssetGUID: 2dcd9e0568e0a6f45b92c60ba2eb16a0
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-Diffuse.shader
+  - fileID: 59
+    classID: 48
+    packedSize: 7236
+    offset: 4633456
+    sourceAssetGUID: 44c1b7c3827912f45b473dbe106c1ecf
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Sample Assets/Shaders/Mobile/VRChat-Mobile-SupersampledUnlit.shader
+  - fileID: 60
+    classID: 48
+    packedSize: 13908
+    offset: 4640696
+    sourceAssetGUID: 68e6db2ebdc24f95958faec2be5558d6
+    buildTimeAssetPath: Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+  - fileID: 61
+    classID: 48
+    packedSize: 10716
+    offset: 4654608
+    sourceAssetGUID: fe393ace9b354375a9cb14cdbbc28be4
+    buildTimeAssetPath: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+  - fileID: 62
+    classID: 115
+    packedSize: 92
+    offset: 112816
+    sourceAssetGUID: 661092b4961be7145bfbe56e1e62337b
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Runtime/VRCSDK/Plugins/VRCSDK3.dll
+  - fileID: 63
+    classID: 115
+    packedSize: 96
+    offset: 112912
+    sourceAssetGUID: 4ecd63eff847044b68db9453ce219299
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Plugins/VRCCore-Editor.dll
+  - fileID: 64
+    classID: 115
+    packedSize: 108
+    offset: 113008
+    sourceAssetGUID: 661092b4961be7145bfbe56e1e62337b
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Runtime/VRCSDK/Plugins/VRCSDK3.dll
+  - fileID: 65
+    classID: 115
+    packedSize: 100
+    offset: 113120
+    sourceAssetGUID: 0417f3e3a2f8418f9693a45ddbb5cbf7
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Runtime/Palettes/PaletteColor.cs
+  - fileID: 66
+    classID: 115
+    packedSize: 92
+    offset: 113224
+    sourceAssetGUID: 0cd44c1031e13a943bb63640046fad76
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Layout/CanvasScaler.cs
+  - fileID: 67
+    classID: 115
+    packedSize: 100
+    offset: 113320
+    sourceAssetGUID: 10ea896f26f3a8f4f9e5f09dcd5b2616
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Runtime/Palettes/UIPalette.cs
+  - fileID: 68
+    classID: 115
+    packedSize: 92
+    offset: 113424
+    sourceAssetGUID: 284b5210417296c4c8abfc6fc88fd4ab
+    buildTimeAssetPath: Assets/Testing/SubclassExample.cs
+  - fileID: 69
+    classID: 115
+    packedSize: 116
+    offset: 113520
+    sourceAssetGUID: 30649d3a9faa99c48a7b1166b86bf2a0
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs
+  - fileID: 70
+    classID: 115
+    packedSize: 100
+    offset: 113640
+    sourceAssetGUID: 306cc8c2b49d7114eaa3623786fc2126
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Layout/LayoutElement.cs
+  - fileID: 71
+    classID: 115
+    packedSize: 108
+    offset: 113744
+    sourceAssetGUID: 3245ec927659c4140ac4f8d17403cc18
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Layout/ContentSizeFitter.cs
+  - fileID: 72
+    classID: 115
+    packedSize: 84
+    offset: 113856
+    sourceAssetGUID: 45115577ef41a5b4ca741ed302693907
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Runtime/Udon/UdonBehaviour.cs
+  - fileID: 73
+    classID: 115
+    packedSize: 84
+    offset: 113944
+    sourceAssetGUID: 4e29b1a8efbd4b44bb3f3716e73f07ff
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Button.cs
+  - fileID: 74
+    classID: 115
+    packedSize: 124
+    offset: 114032
+    sourceAssetGUID: 4f231c4fb786f3946a6b90b886c48677
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/EventSystem/InputModules/StandaloneInputModule.cs
+  - fileID: 75
+    classID: 115
+    packedSize: 108
+    offset: 114160
+    sourceAssetGUID: 59f8146938fff824cb5fd77236b75775
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Layout/VerticalLayoutGroup.cs
+  - fileID: 76
+    classID: 115
+    packedSize: 96
+    offset: 114272
+    sourceAssetGUID: 71c1514a6bd24e1e882cebbe1904ce04
+    buildTimeAssetPath: Packages/com.unity.textmeshpro/Scripts/Runtime/TMP_FontAsset.cs
+  - fileID: 77
+    classID: 115
+    packedSize: 100
+    offset: 114368
+    sourceAssetGUID: 76c392e42b5098c458856cdf6ecaaaa1
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/EventSystem/EventSystem.cs
+  - fileID: 78
+    classID: 115
+    packedSize: 108
+    offset: 114472
+    sourceAssetGUID: 9d3ff26d760d8fe409292b1b604f0ce8
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Runtime/Palettes/UIPaletteAsset.cs
+  - fileID: 79
+    classID: 115
+    packedSize: 124
+    offset: 114584
+    sourceAssetGUID: bf61d954ecb803046953c666facfb904
+    buildTimeAssetPath: Packages/com.vrchat.worlds/Runtime/Udon/ProgramSources/SerializedUdonProgramAsset.cs
+  - fileID: 80
+    classID: 115
+    packedSize: 100
+    offset: 114712
+    sourceAssetGUID: dc42784cf147c0c48a680349fa168899
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/GraphicRaycaster.cs
+  - fileID: 81
+    classID: 115
+    packedSize: 96
+    offset: 114816
+    sourceAssetGUID: f4688fdb7df04437aeb418b961361dc5
+    buildTimeAssetPath: Packages/com.unity.textmeshpro/Scripts/Runtime/TextMeshProUGUI.cs
+  - fileID: 82
+    classID: 115
+    packedSize: 84
+    offset: 114912
+    sourceAssetGUID: fe87c0e1cc204ed48ad3b37840f39efc
+    buildTimeAssetPath: Packages/com.unity.ugui/Runtime/UI/Core/Image.cs
+  - fileID: 83
+    classID: 128
+    packedSize: 70406
+    offset: 4665328
+    sourceAssetGUID: 0a4e0b9b495a0bb4aa983545745db210
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold.ttf
+  - fileID: 84
+    classID: 128
+    packedSize: 70302
+    offset: 4735736
+    sourceAssetGUID: 2010c986986cfac4eb8ac1cc64a1e47b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Regular.ttf
+  - fileID: 85
+    classID: 128
+    packedSize: 70366
+    offset: 4806040
+    sourceAssetGUID: 2b7092c17713339499a02bbc1f5b12df
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light.ttf
+  - fileID: 86
+    classID: 128
+    packedSize: 70330
+    offset: 4876408
+    sourceAssetGUID: 6d8ba0832e253b542a6dcbf76a130284
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold.ttf
+  - fileID: 87
+    classID: 128
+    packedSize: 70362
+    offset: 4946744
+    sourceAssetGUID: d811c00f497ea1941a1ffbd96b9f794d
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium.ttf
+  - fileID: 88
+    classID: 128
+    packedSize: 70402
+    offset: 5017112
+    sourceAssetGUID: df528f45541064948affaddf30794d80
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight.ttf
+  - fileID: 89
+    classID: 128
+    packedSize: 352462
+    offset: 5087520
+    sourceAssetGUID: e3265ab4bf004d28a9537516768c1c75
+    buildTimeAssetPath: Assets/TextMesh Pro/Fonts/LiberationSans.ttf
+  - fileID: 90
+    classID: 128
+    packedSize: 70350
+    offset: 5439984
+    sourceAssetGUID: fd9c27a7e806ea4418cc36687bd0a7be
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold.ttf
+  - fileID: 91
+    classID: 213
+    packedSize: 568
+    offset: 5510336
+    sourceAssetGUID: 0000000000000000f000000000000000
+    buildTimeAssetPath: Resources/unity_builtin_extra
+  - fileID: 92
+    classID: 213
+    packedSize: 836
+    offset: 5510904
+    sourceAssetGUID: 7f268ac58929e8a4ba0ff272251a3c29
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Textures/UI/Rounded Panel.png
+  - fileID: 93
+    classID: 213
+    packedSize: 968
+    offset: 5511744
+    sourceAssetGUID: f310c3dbad3125d4e8fc2e00bdc2acb4
+    buildTimeAssetPath: Packages/com.vrchat.base/Runtime/VRCSDK/Dependencies/VRChat/Resources/CL_Icons/CL_Lab_Icon_256.png
+  - fileID: 94
+    classID: 114
+    packedSize: 12000
+    offset: 5512712
+    sourceAssetGUID: 8a01a5507a5e1e246a7bb09f9eaa2641
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/03321312fbc567f47b66c47d9cb9bb27.asset
+  - fileID: 95
+    classID: 114
+    packedSize: 3656
+    offset: 5524712
+    sourceAssetGUID: 083b7afce5d192a40b842a9001ee8b27
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/079811b17d1a5b444b619351393f3d60.asset
+  - fileID: 96
+    classID: 114
+    packedSize: 14356
+    offset: 5528368
+    sourceAssetGUID: aee6559283bc61846a8df0e829da4e02
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/1bc08ff5526e7a74e9a03252087726f9.asset
+  - fileID: 97
+    classID: 114
+    packedSize: 2008
+    offset: 5542728
+    sourceAssetGUID: 184720faeb003e74fa11e48626d34d88
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/1c9e49c2b0e9855469d086d97fab074f.asset
+  - fileID: 98
+    classID: 114
+    packedSize: 3056
+    offset: 5544736
+    sourceAssetGUID: 9e202b07f6086924d9a9fb6c1a420535
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/2145677eb9d535948ae9772924a3af56.asset
+  - fileID: 99
+    classID: 114
+    packedSize: 11376
+    offset: 5547792
+    sourceAssetGUID: 00a7829c2b70f8c45abe73a39263619e
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/3d671b60b13a8134dad410da23ff4767.asset
+  - fileID: 100
+    classID: 114
+    packedSize: 16772
+    offset: 5559168
+    sourceAssetGUID: a3b654d426fb722409c7f941af5529a1
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/4197a35c5e7f3a1459bfab386129e06d.asset
+  - fileID: 101
+    classID: 114
+    packedSize: 17104
+    offset: 5575944
+    sourceAssetGUID: fe483190c0d11944f96e6fa5f6162e5c
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/489c68a950dcf4d418e2ae07dec7c2e5.asset
+  - fileID: 102
+    classID: 114
+    packedSize: 2900
+    offset: 5593048
+    sourceAssetGUID: 5233841efb4fcbd4b9f9093720421069
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/566cc00e27d5822449529a3785eae366.asset
+  - fileID: 103
+    classID: 114
+    packedSize: 8440
+    offset: 5595952
+    sourceAssetGUID: 5cd23b991ea4ff24da324d0adcca03cb
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/5f9c706f552dc8e42a2fd71675373c39.asset
+  - fileID: 104
+    classID: 114
+    packedSize: 1720
+    offset: 5604392
+    sourceAssetGUID: aa161ffdac5d56f4db121c04d08d0b0b
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/c8df303ceb45ae84f85a11591f741734.asset
+  - fileID: 105
+    classID: 114
+    packedSize: 2072
+    offset: 5606112
+    sourceAssetGUID: 422b45ac7d092d44abee635da4af8520
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/e8f29dcaf155e404f9798877ae7fc682.asset
+  - fileID: 106
+    classID: 114
+    packedSize: 8624
+    offset: 5608184
+    sourceAssetGUID: 1966abfb74bdebd4db19345d38c7ffc3
+    buildTimeAssetPath: Assets/SerializedUdonPrograms/fe05616f7f7bf684684a52f3ff351d9a.asset
+  - fileID: 107
+    classID: 114
+    packedSize: 1156
+    offset: 5616808
+    sourceAssetGUID: 2e498d1c8094910479dc3e1b768306a4
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF - Fallback.asset
+  - fileID: 108
+    classID: 114
+    packedSize: 28764
+    offset: 5617968
+    sourceAssetGUID: 8f586378b4e144a9851e7b34d9b748ee
+    buildTimeAssetPath: Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans
+      SDF.asset
+  - fileID: 109
+    classID: 114
+    packedSize: 4544
+    offset: 5646736
+    sourceAssetGUID: db2eae66ac6c37c4584100c0f5ecb67a
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Bold
+      SDF.asset
+  - fileID: 110
+    classID: 114
+    packedSize: 816
+    offset: 5651280
+    sourceAssetGUID: e917d8e3aeac8bb4fba2415110072c93
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraBold
+      SDF.asset
+  - fileID: 111
+    classID: 114
+    packedSize: 816
+    offset: 5652096
+    sourceAssetGUID: b1c0ed77226a328469ad896afbb2a764
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-ExtraLight
+      SDF.asset
+  - fileID: 112
+    classID: 114
+    packedSize: 808
+    offset: 5652912
+    sourceAssetGUID: 99f778a7fa90c084896f90978a315074
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Light
+      SDF.asset
+  - fileID: 113
+    classID: 114
+    packedSize: 808
+    offset: 5653720
+    sourceAssetGUID: fe846c1a2f5f07d4d9f2ac31c70aa32b
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-Medium
+      SDF.asset
+  - fileID: 114
+    classID: 114
+    packedSize: 812
+    offset: 5654528
+    sourceAssetGUID: daee3cff68ab4754d96a791c2c807c21
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans-SemiBold
+      SDF.asset
+  - fileID: 115
+    classID: 114
+    packedSize: 7424
+    offset: 5655344
+    sourceAssetGUID: 0f8cc5ba329476441b78c527b4875595
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Fonts/MomoTrustSans/MomoTrustSans.asset
+  - fileID: 116
+    classID: 114
+    packedSize: 380
+    offset: 5662768
+    sourceAssetGUID: faaa4fdc5f6b1dc48a9c0088cf0c59be
+    buildTimeAssetPath: Packages/com.virtualvisions.vtility/Runtime/Palettes/Demo
+      Palette.asset
+--- !u!668709126 &-1895596792654951476
+BuiltAssetBundleInfoSet:
+  bundleInfos:
+  - bundleName: scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw
+    bundleArchiveFile: 2
+    packagedFileIndices: 0000000001000000
+  - bundleName: vpm-package-maker
+    bundleArchiveFile: 5
+    packagedFileIndices: 04000000
+--- !u!1521398425 &-798084962804264996
+VideoBuildInfo:
+  m_VideoClipCount: 0
+  m_IsVideoModuleDisabled: 0
+--- !u!1125 &1
+BuildReport:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: build_report_2026-12-06_19-56-33
+  m_Summary:
+    buildStartTime:
+      serializedVersion: 2
+      ticks: 639321837871150360
+    buildGUID: 00000000000000000000000000000000
+    platformName: Android
+    platformGroupName: Android
+    subtarget: 6
+    options: 0
+    assetBundleOptions: 32
+    outputPath: C:/Users/vowga/AppData/Local/Temp/VRChat/vpm-package-maker
+    crc: 2532197249
+    totalSize: 1149662
+    totalTimeTicks: 63827076
+    totalErrors: 0
+    totalWarnings: 1
+    buildType: 2
+    buildResult: 1
+  m_Files:
+  - path: D:/Development/Repositories/VTility/scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw/BuildPlayer-_Demo
+      Scene
+    role: Scene
+    id: 0
+    totalSize: 221420
+  - path: D:/Development/Repositories/VTility/scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw/BuildPlayer-_Demo
+      Scene.sharedAssets
+    role: SharedAssets
+    id: 1
+    totalSize: 5663148
+  - path: D:/Development/Repositories/VTility/scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw
+    role: AssetBundle
+    id: 2
+    totalSize: 1145115
+  - path: D:/Development/Repositories/VTility/scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw.manifest
+    role: AssetBundleTextManifest
+    id: 3
+    totalSize: 3274
+  - path: D:/Development/Repositories/VTility/vpm-package-maker/CAB-31cec9014c684ce2ebb827e67b687e6f
+    role: ResourcesFile
+    id: 4
+    totalSize: 4272
+  - path: D:/Development/Repositories/VTility/vpm-package-maker
+    role: ManifestAssetBundle
+    id: 5
+    totalSize: 1078
+  - path: D:/Development/Repositories/VTility/vpm-package-maker.manifest
+    role: AssetBundleTextManifest
+    id: 6
+    totalSize: 195
+  m_BuildSteps:
+  - stepName: Build Asset Bundles
+    durationTicks: 63827076
+    depth: 0
+    messages: []
+  - stepName: Calculate asset bundles to be built
+    durationTicks: 67352
+    depth: 1
+    messages: []
+  - stepName: Prebuild Cleanup and Recompile
+    durationTicks: 13387336
+    depth: 1
+    messages: []
+  - stepName: Compile scripts
+    durationTicks: 12925628
+    depth: 2
+    messages: []
+  - stepName: Generate and validate platform script types
+    durationTicks: 406226
+    depth: 2
+    messages: []
+  - stepName: Build Scene AssetBundle(s)
+    durationTicks: 39228230
+    depth: 1
+    messages: []
+  - stepName: 'Build bundle: scene-android-_demo scene-156bad5d-3615-43c7-bbc9-70ba52cfb6bb.vrcw'
+    durationTicks: 37277300
+    depth: 2
+    messages: []
+  - stepName: Verify Build setup
+    durationTicks: 323327
+    depth: 3
+    messages: []
+  - stepName: Prepare assets for target platform
+    durationTicks: 419446
+    depth: 3
+    messages:
+    - type: 2
+      content: Warning! Using more than 1 pixel lights on a mobile device may decrease
+        performance severely. You can change the mobile quality settings in 'Project
+        Settings -> Quality Settings'.
+  - stepName: Prepare splash screen
+    durationTicks: 3438
+    depth: 3
+    messages:
+    - type: 3
+      content: Including Unity Splash Screen logo because 'Show Unity Logo' is enabled.
+  - stepName: Building scenes
+    durationTicks: 9443481
+    depth: 3
+    messages: []
+  - stepName: Building scene Assets/Testing/_Demo Scene.unity
+    durationTicks: 9443385
+    depth: 4
+    messages:
+    - type: 3
+      content: Computed code signatures for 58 scripts of type SerializedUdonProgramAsset
+        in 2ms
+  - stepName: Writing asset files
+    durationTicks: 567582
+    depth: 3
+    messages: []
+  - stepName: Packaging assets - archive:/BuildPlayer-_Demo Scene/BuildPlayer-_Demo
+      Scene.sharedAssets
+    durationTicks: 512635
+    depth: 4
+    messages: []
+  - stepName: Creating compressed player package
+    durationTicks: 6611690
+    depth: 3
+    messages: []
+  - stepName: Postprocess built player
+    durationTicks: 159960
+    depth: 3
+    messages: []
+  m_Appendices:
+  - {fileID: -1895596792654951476}
+  - {fileID: -2216960395642326093}
+  - {fileID: -8129018185582990579}
+  - {fileID: 4746657669799569342}
+  - {fileID: -798084962804264996}
+  - {fileID: -2700252558862759098}
+--- !u!641289076 &4746657669799569342
+AudioBuildInfo:
+  m_IsAudioDisabled: 0
+  m_AudioClipCount: 0
+  m_AudioMixerCount: 0

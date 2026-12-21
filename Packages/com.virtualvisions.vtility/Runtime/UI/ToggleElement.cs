@@ -7,31 +7,43 @@ namespace VirtualVisions.VTility
     [RequireComponent(typeof(Toggle))]
     public class ToggleElement : UsableElement
     {
+        
+        public Toggle toggle { get; private set; }
 
-        public CallbackValue value => CallbackValueExtensions.BackingValueChangeCallback(ref _value, _toggle.isOn);
-        private DataList _value;
 
-        protected Toggle _toggle;
+
+        public bool value => m_callbackValue.Value().Boolean;
+        public UdonAction onValueChanged => m_callbackValue.OnChanged();
+        public void SetValue(bool newValue) => toggle.isOn = newValue;
+        public void SetValueWithoutNotify(bool newValue)
+        {
+            m_callbackValue.SetValue(newValue, true);
+            toggle.SetIsOnWithoutNotify(value);
+        }
+
+        private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, toggle.isOn);
+        private DataList m_callbackValueList;
+
 
         protected override void Init()
         {
             base.Init();
-            _toggle = GetComponent<Toggle>();
+            toggle = GetComponent<Toggle>();
         }
 
         public override void _OnComponentUsed()
         {
-            value.SetValue(_toggle.isOn);
+            m_callbackValue.SetValue(toggle.isOn);
             base._OnComponentUsed();
         }
 
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            _toggle = GetComponent<Toggle>();
+            toggle = GetComponent<Toggle>();
             EditorEventQueue.QueueEvent(() =>
             {
-                _toggle.AddUdonListener(this, nameof(_OnComponentUsed));
+                toggle.AddUdonListener(this, nameof(_OnComponentUsed));
             });
         }
 #endif

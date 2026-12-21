@@ -41,8 +41,8 @@ namespace VirtualVisions.VTility
 
     public static class UdonActionExtensions
     {
-        
-        public static UdonAction AsUdonAction(this DataToken token) => (UdonAction)token.DataList;
+
+        public static UdonAction AsUdonAction(this DataToken token) => token.DataList.AsUdonAction();
         public static UdonAction AsUdonAction(this DataList list) => (UdonAction)list;
         
         public static UdonAction BackingUdonAction(ref DataList backingValue) =>

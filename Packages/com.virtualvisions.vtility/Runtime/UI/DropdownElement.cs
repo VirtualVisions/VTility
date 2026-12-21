@@ -8,20 +8,32 @@ namespace VirtualVisions.VTility
     public class DropdownElement : UsableElement
     {
         
-        public CallbackValue value => CallbackValueExtensions.BackingValueChangeCallback(ref _value, _dropdown.value);
-        private DataList _value;
+        public TMP_Dropdown dropdown { get; private set; }
+        
+        
+        
+        public int value => m_callbackValue.Value().Int;
+        public UdonAction onValueChanged => m_callbackValue.OnChanged();
+        public void SetValue(int newValue) => dropdown.value = newValue;
+        public void SetValueWithoutNotify(int newValue)
+        {
+            m_callbackValue.SetValue(newValue, true);
+            dropdown.SetValueWithoutNotify(value);
+        }
 
-        protected TMP_Dropdown _dropdown;
+        private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, dropdown.value);
+        private DataList m_callbackValueList;
+
 
         protected override void Init()
         {
             base.Init();
-            _dropdown = GetComponent<TMP_Dropdown>();
+            dropdown = GetComponent<TMP_Dropdown>();
         }
 
         public override void _OnComponentUsed()
         {
-            value.SetValue(_dropdown.value);
+            SetValue(dropdown.value);
             base._OnComponentUsed();
         }
         
@@ -29,10 +41,10 @@ namespace VirtualVisions.VTility
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            _dropdown = GetComponent<TMP_Dropdown>();
+            dropdown = GetComponent<TMP_Dropdown>();
             EditorEventQueue.QueueEvent(() =>
             {
-                _dropdown.AddUdonListener(this, nameof(_OnComponentUsed));
+                dropdown.AddUdonListener(this, nameof(_OnComponentUsed));
             });
         }
 #endif
