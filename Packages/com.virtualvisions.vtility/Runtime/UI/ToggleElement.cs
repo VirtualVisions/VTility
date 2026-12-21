@@ -8,6 +8,12 @@ namespace VirtualVisions.VTility
     public class ToggleElement : UsableElement
     {
 
+        [Header("Toggle")]
+        [SerializeField] protected VRCTweenActionUdon _toggleTweenOn;
+        [SerializeField] protected VRCTweenActionUdon _toggleTweenOff;
+
+        
+        
         public Toggle toggle => Reference.GetFromSelf(ref m_toggle, this);
         private Toggle m_toggle;
 
@@ -20,6 +26,8 @@ namespace VirtualVisions.VTility
         {
             m_callbackValue.SetValue(newValue, true);
             toggle.SetIsOnWithoutNotify(value);
+            VRCTweenActionUdon tween = newValue ? _toggleTweenOn : _toggleTweenOff;
+            if (tween) tween._RunTween();
         }
 
         private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, toggle.isOn);
@@ -31,6 +39,8 @@ namespace VirtualVisions.VTility
         {
             m_callbackValue.SetValue(toggle.isOn);
             base._OnComponentUsed();
+            VRCTweenActionUdon tween = value ? _toggleTweenOn : _toggleTweenOff;
+            if (tween) tween._RunTween();
         }
 
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
