@@ -8,12 +8,13 @@ namespace VirtualVisions.VTility
     public class SliderElement : UsableElement
     {
 
-        public Slider slider { get; private set; }
-
+        public Slider slider => Reference.GetFromSelf(ref m_slider, this);
+        private Slider m_slider;
 
         public float value => m_callbackValue.Value().Float;
         public UdonAction onValueChanged => m_callbackValue.OnChanged();
         public void SetValue(float newValue) => slider.value = newValue;
+
         public void SetValueWithoutNotify(float newValue)
         {
             m_callbackValue.SetValue(newValue, true);
@@ -22,14 +23,8 @@ namespace VirtualVisions.VTility
 
         private CallbackValue m_callbackValue => CallbackValueExtensions.BackingValueChangeCallback(ref m_callbackValueList, slider.value);
         private DataList m_callbackValueList;
-        
 
 
-        protected override void Init()
-        {
-            base.Init();
-            slider = GetComponent<Slider>();
-        }
 
         public override void _OnComponentUsed()
         {
@@ -37,11 +32,9 @@ namespace VirtualVisions.VTility
             base._OnComponentUsed();
         }
 
-
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            slider = GetComponent<Slider>();
             EditorEventQueue.QueueEvent(() => { slider.AddUdonListener(this, nameof(_OnComponentUsed)); });
         }
 #endif

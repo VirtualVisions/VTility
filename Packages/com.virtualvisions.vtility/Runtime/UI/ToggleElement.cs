@@ -7,14 +7,15 @@ namespace VirtualVisions.VTility
     [RequireComponent(typeof(Toggle))]
     public class ToggleElement : UsableElement
     {
-        
-        public Toggle toggle { get; private set; }
 
+        public Toggle toggle => Reference.GetFromSelf(ref m_toggle, this);
+        private Toggle m_toggle;
 
 
         public bool value => m_callbackValue.Value().Boolean;
         public UdonAction onValueChanged => m_callbackValue.OnChanged();
         public void SetValue(bool newValue) => toggle.isOn = newValue;
+
         public void SetValueWithoutNotify(bool newValue)
         {
             m_callbackValue.SetValue(newValue, true);
@@ -25,11 +26,6 @@ namespace VirtualVisions.VTility
         private DataList m_callbackValueList;
 
 
-        protected override void Init()
-        {
-            base.Init();
-            toggle = GetComponent<Toggle>();
-        }
 
         public override void _OnComponentUsed()
         {
@@ -40,11 +36,7 @@ namespace VirtualVisions.VTility
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            toggle = GetComponent<Toggle>();
-            EditorEventQueue.QueueEvent(() =>
-            {
-                toggle.AddUdonListener(this, nameof(_OnComponentUsed));
-            });
+            EditorEventQueue.QueueEvent(() => { toggle.AddUdonListener(this, nameof(_OnComponentUsed)); });
         }
 #endif
     }

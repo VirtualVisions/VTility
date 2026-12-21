@@ -7,14 +7,16 @@ namespace VirtualVisions.VTility
     [RequireComponent(typeof(TMP_Dropdown))]
     public class DropdownElement : UsableElement
     {
-        
-        public TMP_Dropdown dropdown { get; private set; }
-        
-        
-        
+
+        public TMP_Dropdown dropdown => Reference.GetFromSelf(ref m_dropdown, this);
+        private TMP_Dropdown m_dropdown;
+
+
+
         public int value => m_callbackValue.Value().Int;
         public UdonAction onValueChanged => m_callbackValue.OnChanged();
         public void SetValue(int newValue) => dropdown.value = newValue;
+
         public void SetValueWithoutNotify(int newValue)
         {
             m_callbackValue.SetValue(newValue, true);
@@ -25,27 +27,18 @@ namespace VirtualVisions.VTility
         private DataList m_callbackValueList;
 
 
-        protected override void Init()
-        {
-            base.Init();
-            dropdown = GetComponent<TMP_Dropdown>();
-        }
 
         public override void _OnComponentUsed()
         {
             SetValue(dropdown.value);
             base._OnComponentUsed();
         }
-        
+
 
 #if UNITY_EDITOR && !COMPILER_UDONSHARP
         protected override void _OnValidate()
         {
-            dropdown = GetComponent<TMP_Dropdown>();
-            EditorEventQueue.QueueEvent(() =>
-            {
-                dropdown.AddUdonListener(this, nameof(_OnComponentUsed));
-            });
+            EditorEventQueue.QueueEvent(() => { dropdown.AddUdonListener(this, nameof(_OnComponentUsed)); });
         }
 #endif
     }
